@@ -1,200 +1,127 @@
-<div align="center">
+# afterglow (web)
 
-# WebKitty
+Kernel exploit for the PlayStation 4 on firmware **12.00, 12.02, 12.50, 12.52,
+13.00, 13.02, 13.04, 13.50, 13.52, 14.00 and 14.02**, run from the console's own
+browser. It leaves the kernel readable and writable, `uid 0`, `mmap` handing
+out RWX and `syscall 11` as a kexec gate — so the usual payloads work as they
+do after any other kernel exploit.
 
-<img src="includes/assets/icons/webkitty.svg" width="220" alt="WebKitty Logo">
+afterglow is not Lapse.
 
-**A modular collection of WebKit-based exploit chains for the PlayStation 4.**
+## You need
 
-*(Formerly known as PSFree Enhanced)*
+* PS4 on firmware 12.00, 12.02, 12.50, 12.52, 13.00, 13.02, 13.04, 13.50,
+  13.52, 14.00 or 14.02, on your network
+* A machine on the same network with `python3`
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE)
-[![GitHub issues](https://img.shields.io/github/issues/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/issues)
-[![GitHub stars](https://img.shields.io/github/stars/ArabPixel/WebKitty)](https://github.com/ArabPixel/WebKitty/stargazers)
+Nothing is installed on the console. The pages are static files.
 
-[Features](#features) • [Firmware Compatibility](#supported-by-this-repository) • [Deployment](#deployment--hosting) • [Screenshots](#screenshots) • [Contributing](#contribution) • [Credits](#credits)
+## Running it
 
-</div>
-
----
-
-## Features
-
-### Core Exploit & Execution
-- **Auto-detection:** Automatically detects console type and firmware version.
-- **WebKit Exploits:** Entry point via the console's web browser using **PSFree**, **Bad Hoist**, **CSSFontFace** or **slopkit**.
-- **Kernel Exploits:** Escalates privileges to kernel level using **Lapse**, **Netctrl**, **Relapse**, or **Sleirsgoevy's 6.7x**.
-- **Payload Loader:** After successful kernel exploitation, payloads or listens for incoming payloads on port `9020`.
-- **Barebone Jailbreak Experience option:** Executes the exploit in a minimal DOM footprint and automatically redirects back to the main page upon completion.
-- **Firmware-Based Caching:** Caches *only* what your specific firmware version requires instead of caching everything offline.
-
-### Interface & Customization
-- **Themes & Layouts:** Customizable layout modes with independent theme options.
-- **HEN Flavor Selector:** Toggle between **HEN** and **GoldHEN**, with integrated GoldHEN version selection.
-- **Descriptive Payload Selection:** Clear descriptions and unsupported payload loading protection.
-- **Multilingual Support:** Dynamic language switcher.
-
-### Advanced Local & Network Features
-Offers expanded functionality when hosted locally on a PC or PS4 using **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**:
-- **Network Scanner:** Ability to scan the local network to find the PS4.
-- **Remote Payload Delivery:** Send the available or custom payloads from any smart device directly to the PS4.
-
----
-
-## Supported by this Repository
-
-This table indicates firmware versions for which the *current version* of this repository provides a functional and tested exploit chain.
-
-| Userland | Kernel | Firmware |
-| :--- | :---: | :--- |
-| **Have A Bad Time & <br> Stack Unitialized Read** | Bpf Double Free | 4.50 - 5.07 |
-| **Bad Hoist** | sleirsgoevy's kexploit | 6.70 - 6.72 |
-| **PSFree** | Lapse | 7.00 - 9.60 |
-| **CSSFontFace** | Lapse | 7.00 - 11.02 |
-| **CSSFontFace** | Netctrl | 9.00 - 11.02 |
-| **Wobkot (Slopkit)**      | Lapse |   9.00 - 12.02 |
-| **Slopkit**     | Lapse  |  10.00 - 12.02 |
-| **Slopkit**     | Netctrl  |  12.50 - 13.00 |
-| **Slopkit**     | Relapse  |  12.50 - 13.52 |
-| **Slopkit**     | Afterglow  |  14.00 - 14.02 |
-| **Payload Loader** | - | 5.05 - latest |
-
----
-
-## Deployment & Hosting
-
-### Option 1: Access via Remote Host
-Open the PS4 web browser and navigate directly http://webkitty.arabpixel.net/
-> In case the above link can not be resolved or similarly, you may want to attempt to use the following mirror of WebKitty: arabpixel.gitlab.io/WebKitty
-
-### Option 2: Local Hosting (PC / PS4 Server)
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ArabPixel/WebKitty.git
-   ```
-2. Serve the directory using any standard Web server (e.g., Nginx, Apache, Python HTTP server, or **[PS4-Websrv](https://github.com/ArabPixel/ps4-websrv)**).
-3. Open the browser on your PS4, that's it!
-
----
-
-## TODO List
-- [ ] Support lower firmwares by adding other exploits
-
----
-
-## Screenshots
-
-<details>
-<summary><b>📸 Click here to view Screenshots & Previews</b></summary>
-<br>
-
-<table align="center" style="border: none;">
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/default-layout-1.png" width="350" alt="Default Layout: Initial Screen">
-      <br>
-      <b>Default Layout: Initial Screen</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/default-layout-2.png" width="350" alt="Default Layout: Exploit Screen">
-      <br>
-      <b>Default Layout: Exploit Screen</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/compact-layout.png" width="350" alt="Compact Layout (Combined)">
-      <br>
-      <b>Compact Layout (Combined)</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/compact-layout-vibrant.png" width="350" alt="Compact Layout (Combined, Vibrant)">
-      <br>
-      <b>Compact Layout (Vibrant)</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/settings-vibrant.png" width="350" alt="Settings">
-      <br>
-      <b>Settings</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/about-vibrant.png" width="350" alt="About">
-      <br>
-      <b>About</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/customization-vibrant.png" width="350" alt="Customization">
-      <br>
-      <b>Customization</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/about-catppuccino.png" width="350" alt="About Catppuccino">
-      <br>
-      <b>About Catppuccino</b>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/catppuccino-layout-1.png" width="350" alt="Catppuccino">
-      <br>
-      <b>Catppuccino: Initial Screen</b>
-    </td>
-    <td align="center" style="border: none;">
-      <img src="includes/assets/showcase/catppuccino-layout-2.png" width="350" alt="Catppuccino">
-      <br>
-      <b>Catppuccino: Exploit Screen</b>
-    </td>
-  </tr>
-</table>
-
-</details>
-
----
-
-## Contribution
-
-You can contribute to WebKitty by:
-- Creating pull requests for new translations in the [`languages` folder](includes/js/languages).
-- Modifying, updating, or implementing new host features.
-- Reporting bugs or suggesting enhancements via [issues](https://github.com/ArabPixel/WebKitty/issues/new).
-- In case your PR has edits inside `jailbreak.js` file, do not forget to generate `jailbreak-legacy.js` by typing
-```
-npm install # in case you didn't install them already.
-npm run build
+```sh
+./serve.sh                      # port 8000, or AFTERGLOW_PORT=8080 ./serve.sh
 ```
 
-> **Important:** If your PR includes a new file, don't forget to add it to the respective firmware-based manifest files!
+Open `http://<host>:8000/` in the console's browser, pick **ps4-hen** or
+**GoldHEN**, press start. Tick *autostart* and it goes by itself after five
+seconds.
 
----
+Each run has to begin on that page. The run page arms the chain only when it
+was reached from there, so a browser restoring its last session cannot set it
+off again with nobody watching.
 
-## Copyright and Authors
+## What is shipped
 
-AGPL-3.0-or-later (see [LICENSE](LICENSE)). Part of this repo belongs to the group `anonymous`. We refer to anonymous contributors as "anonymous" as well.
+| File | What it is |
+|---|---|
+| `hen.bin` | ps4-hen `pre-release-main-182`, **already patched** (see below) |
+| `goldhen.bin` | GoldHEN, included with the author's permission |
+| `patchset-1200.bin` … `patchset-1400.bin` | the kernel patches GoldHEN expects to find, one set per firmware |
+| `afterglow.js` | this work |
+| `jb.js`, `ps4_offsets.js` | the raw13g host, trimmed |
+| `core.js`, `mem.js`, `int64.js` | the in-process primitive, by way of that host |
+| `index.html`, `jb.html`, `launch.js`, `style.css`, `meme.png` | the landing page and the run page |
+| `serve.sh` | the local server, with the headers this needs |
+| `cache.appcache`, `make-manifest.sh` | the offline cache and the script that rebuilds it |
 
----
+### ps4-hen is patched here
 
-## Credits in no particular order
-- **abc:** For PSFree userland and Lapse kernel exploits.
-- **Al-Azif:** For the modular (multi-file) PSFree Lapse and AIO workaround implementations.
-- **anonymous:** For PS4 firmware kernel dumps.
-- **Dr.Yenyen:** For intensive multi-firmware testing.
-- **Egycnq:** Porting Netctrl to slopkit.
-- **Feyzee61:** For the PSFree lapse bundle (single file) and 6.7x exploit implementations.
-- **Fire30:** For Bad Hoist userland exploit.
-- **GattoDev:** For the WebKitty logo.
-- **Jordy and Sonic-Iso:** Original Slopkit project.
-- **Nathan Fargo and ufm42:** For CSSFontFace userland exploit.
-- **Payload developers:** For their payloads.
-- **Nazky:** For being the first host I took a peek at.
-- **qwertyoruiopz:** for BPF Double Free
-- **Raw Game:** For implementing a PS4 port for the Slopkit Lapse and Netctrl and also SlopKit Relapse.
-- **sleirsgoevy:** For 6.7x kernel exploit. 
-- **TheFlow:** For Netctrl kernel exploit.
-- **ufm42:** For CSSFontFace Netctrl and Lapse and Wobkot Lapse implementations.
-- **m0zz:** For slopkit afterglow source
+Upstream `hen.bin` has a wrong address for `sceSblPfsSetKeys` on 14.00.
+Unpatched, **every app launch freezes the console** and the kernel stays broken
+until you reboot. The copy in this folder already carries the fix:
 
-Check the appropriate files for any **extra** contributors. Unless otherwise stated, everything here can also be credited to us.
+```sh
+md5sum hen.bin                  # 6417a84a72f9c7988f0e33b3ae190542  (patched)
+                                # 9aff7544eddef2f8202f72fc633d2be3  = upstream, do not use
+```
+
+If you bring your own build, change `kpayload/source/offsets/1400.c`,
+`sceSblPfsSetKeys_addr` from `0x006272B0` to `0x00627270`. Why, and how it was
+established: `TECHNICAL.md`.
+
+## If it stops
+
+Expect to repeat one now and then. Ten hand-run rounds on 14.00 landed nine
+times; a failure in the WebKit stage costs nothing, so going again is cheap.
+13.52 has fewer runs behind it and no number worth quoting yet.
+
+**All eleven firmwares are confirmed on hardware.** 13.04 ran here on
+05.11.2026 — first attempt, `uid 0`, payload started. 13.00, 13.02 and 13.50
+were confirmed by testers on 06.11.2026, and 12.00, 12.02, 12.50 and 12.52
+on 07.11.2026. 14.02 ran here on 08.11.2026 — `uid 0`, and GoldHEN came up
+with its own services answering.
+
+The page tells you which of these happened.
+
+| What it says | What it cost | What to do |
+|---|---|---|
+| `exploit failed - please retry (reopen browser)` | nothing — no apm unit spent, no kernel byte written | reopen the browser and go again |
+| nothing at all, for 45 s | same | the watchdog says the same thing; if even that does not appear, the WebProcess is gone — cold start |
+| `the handles are NOT defused` | the chain got far and could not clean up | **do not close the browser** — cold start |
+
+That last one matters. With the handles left armed, the next process exit runs
+`fo_close` into `apmclose` and never completes — and closing the browser *is*
+that exit, so no browser restart will help afterwards.
+
+There is also a failure that cannot be caught. The reclaimed object supplies
+the stack pointer, and the kernel reads it before a single instruction of ours
+runs. When some other kernel allocation wins the hole instead, ring 0 carries
+on with a stack pointer out of a stranger's object and the console dies right
+there — no message, no clean shutdown. Don't run this with anything unsaved on
+the console.
+
+## Reviews wanted
+
+Issues and pull requests welcome, and so is a report that it simply worked. Say
+which model and firmware you tried.
+
+## Credits
+
+* **raw13g** — [raw13g.github.io](https://github.com/raw13g/raw13g.github.io),
+  the host this page grew out of (`jb.js`, `ps4_offsets.js`, the page
+  scaffolding), MIT, see `LICENSE-raw13g`
+* **aminegold0** — [silverps4hen](https://github.com/aminegold0/silverps4hen),
+  the rebuilt version of that host this one actually descends from
+* **jordyidk** — [slopkit](https://github.com/jordyidk/slopkit), the PS5
+  jailbreak the in-process primitive (`core.js`, `mem.js`, `int64.js`)
+  descends from
+* **John** — [janisslsm](https://github.com/janisslsm), testing 12.xx and 13.xx
+* **Shiroe Galleu** — testing 13.02
+* **al-azif** — <https://github.com/al-azif/>
+* **SiSTRo** — GoldHEN
+* **Big_Wadger**
+* **Pharaoh2k**
+* **TheFlow, ChendoChap, abc, AlAzif, LightningMods, @egycnq** — the PS4 kernel
+  patch and sandbox escape lineage these payloads build on
+* everyone who publishes their findings instead of sitting on them
+
+## Legal
+
+Security research on hardware we own. No Sony code is redistributed.
+
+`afterglow.js` and the patch sets are licensed under the GNU Affero General
+Public License v3.0 or later; see `LICENSE`. The bundled code keeps its own
+terms: `jb.js`, `ps4_offsets.js` and the page scaffolding are raw13g's under
+the MIT license, reproduced in `LICENSE-raw13g`. `core.js`, `mem.js` and
+`int64.js` are a reworked fork of slopkit's primitive and carry no license of
+their own — where they come from is in `TECHNICAL.md`.
